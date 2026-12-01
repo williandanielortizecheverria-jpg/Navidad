@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arbolito de Navidad</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<h1>¡Feliz Navidad!</h1>
+
+<svg viewBox="0 -40 400 520" role="img" aria-label="Árbol de Navidad con luces y un panda que dice feliz inicio de mes">
+  <!-- Árbol (3 triángulos) -->
+  <g class="tree" id="tree">
+    <polygon points="200,70 300,200 100,200" fill="var(--tree)"/>
+    <polygon points="200,130 330,290 70,290" fill="var(--tree2)"/>
+    <polygon points="200,200 360,390 40,390" fill="var(--tree)"/>
+  </g>
+  <!-- Tronco -->
+  <rect x="172" y="390" width="56" height="50" rx="4" fill="#6b4226"/>
+
+  <!-- Panda + globo de diálogo -->
+  <g class="star">
+    <g transform="translate(200 76) scale(1.4) translate(-200 -76)">
+      <circle cx="181" cy="29" r="9" fill="#1a1a1a"/>
+      <circle cx="219" cy="29" r="9" fill="#1a1a1a"/>
+      <circle cx="200" cy="50" r="24" fill="#fafafa"/>
+      <ellipse cx="190" cy="48" rx="6" ry="8" fill="#1a1a1a" transform="rotate(20 190 48)"/>
+      <ellipse cx="210" cy="48" rx="6" ry="8" fill="#1a1a1a" transform="rotate(-20 210 48)"/>
+      <circle cx="191" cy="47" r="2" fill="#fff"/>
+      <circle cx="209" cy="47" r="2" fill="#fff"/>
+      <ellipse cx="200" cy="57" rx="4" ry="3" fill="#1a1a1a"/>
+      <path d="M194 63 Q200 68 206 63" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="180" cy="76" rx="8" ry="6" fill="#1a1a1a"/>
+      <ellipse cx="220" cy="76" rx="8" ry="6" fill="#1a1a1a"/>
+    </g>
+    <polygon points="248,30 233,38 248,46" fill="#fffdf5"/>
+    <rect x="246" y="-6" width="148" height="60" rx="14" fill="#fffdf5"/>
+    <text x="320" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#3a2a00">¡Feliz inicio</text>
+    <text x="320" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#3a2a00">de mes!</text>
+  </g>
+
+  <!-- Bolitas (se crean con JavaScript) -->
+  <g id="bulbs"></g>
+
+  <!-- Regalos -->
+  <g id="gifts">
+    <rect x="95" y="425" width="50" height="35" fill="#c0392b"/>
+    <rect x="116" y="425" width="8" height="35" fill="var(--gold)"/>
+    <rect x="255" y="415" width="60" height="45" fill="#3b82c4"/>
+    <rect x="281" y="415" width="8" height="45" fill="#f4efe4"/>
+  </g>
+</svg>
+
+<div>
+  <button id="btn" type="button">Cambiar luces</button>
+  <button id="replay" type="button">Volver a encender</button>
+</div>
+<p>Toca una bolita para cambiarle el color</p>
+
+<script src="script.js"></script>
+</body>
+</html>

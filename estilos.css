@@ -1,0 +1,33 @@
+:root{--bg:#0f2a3d;--bg2:#17415c;--tree:#1f7a4d;--tree2:#145c38;--gold:#f5c542;--text:#f4efe4;--snow:#ffffff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1f2e;--bg2:#12344b}}
+:root[data-theme="dark"]{--bg:#0b1f2e;--bg2:#12344b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 100%,var(--bg2),var(--bg));color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+h1{font-weight:normal;font-size:clamp(1.4rem,6vw,2.2rem);margin:0 0 .4rem;letter-spacing:.02em;position:relative;z-index:2}
+svg{width:min(88vw,420px);height:auto;max-height:68vh;position:relative;z-index:2}
+
+/* Bolitas: empiezan casi apagadas y se encienden con un fundido */
+.bulb{cursor:pointer;opacity:.08;transition:opacity 3s ease-in-out,filter 3s ease-in-out}
+.bulb.on{opacity:1;filter:drop-shadow(0 0 7px rgba(255,240,200,.9))}
+.bulb.twinkle{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.7}50%{opacity:1}}
+
+/* Árbol: empieza oscuro y se ilumina poco a poco */
+.tree{filter:brightness(.2);transition:filter 8s ease-in-out}
+.tree.lit{filter:brightness(1)}
+
+/* Panda (y su globo de diálogo) */
+.star{transform-origin:200px 52px;opacity:.08;transition:opacity 4s ease-in-out;animation:spin 6s ease-in-out infinite}
+.star.lit{opacity:1}
+@keyframes spin{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+/* Nieve */
+.flake{position:fixed;top:-10px;color:var(--snow);pointer-events:none;z-index:1;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+
+p{margin:.6rem 0 0;font-size:.95rem;opacity:.8;position:relative;z-index:2}
+button{margin-top:.8rem;font:inherit;background:var(--gold);color:#3a2a00;border:0;border-radius:999px;padding:.55rem 1.3rem;cursor:pointer;position:relative;z-index:2}
+button:focus-visible,.bulb:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.bulb.twinkle,.star,.flake{animation:none}}
